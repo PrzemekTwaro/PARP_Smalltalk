@@ -1,2 +1,68 @@
 
-Object subclass: GameState[]
+Object subclass: GameState[
+    |money respect currentLocation allLocations inventory |
+
+    GameState class >> new[
+        ^super new initialize
+    ]
+
+    initialize [
+        money := 100.
+        respect := 0.
+        inventory := OrderedCollection new.
+        allLocations := Dictionary new.
+
+
+    ]
+
+    buildWorld [
+        self buildFirstFloor.
+
+        currentLocation := allLocations at: 'lecture 133' ifAbsent: [
+        Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
+        nil.
+        ].
+    ]
+
+    money [ ^money ]
+
+    addMoney: anAmount [
+        money := money + anAmount.
+        Transcript show: 'You have gained ', anAmount printString, ' zl'; cr; cr.
+    ]
+
+    spendMoney: anAmount [
+        (money < anAmount) ifTrue: [
+            Transcript show: 'You don''t have enough money!'; cr.
+            ^false
+        ].
+
+        money := money - anAmount.
+        Transcript show: 'You have spent ', anAmount printString, ' zl'; cr; cr.
+        ^true
+    ]
+    respect [ ^respect ]
+
+    addRespect: points [
+        respect := respect + points.
+        Transcript show: 'You have '.
+        (points > 0)
+            ifTrue: [ Transcript show: 'gained ', points printString ]
+            ifFalse: [ Transcript show: 'lost ', points abs printString ].
+        Transcript show: ' respect points!'; cr; cr.
+    ]
+
+    currentLocation [
+        ^currentLocation
+    ]
+
+
+    currentLocation: newLocation[
+        currentLocation := newLocation
+    ]
+
+    registerLocation: aLocation [
+    allLocations at: (aLocation name) put: aLocation.
+]
+
+]
