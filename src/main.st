@@ -1,7 +1,8 @@
+FileStream fileIn: 'Items.st'.
 FileStream fileIn: 'Location.st'.
 FileStream fileIn: 'GameState.st'.
 FileStream fileIn: 'FirstFloor.st'.
-
+FileStream fileIn: 'Interface.st'.
 
 FileStream fileIn: 'GameEngine.st'.
 
@@ -20,43 +21,51 @@ Object subclass: Game [
         engine := GameEngine new.
     ]
 
+    introText := #(
+    'Reminder: Screenplay isn''t based on any real situations.'
+    'Please don''t try copying any part of the game at PW.'
+    ''
+    '-------------------- Welcome to PARP Adventure Game -------------------'
+    '-----------------------------------------------------------------------'
+    'At the end of the lecture you wake up in the lecture hall 133 on EiTI campus.'
+    'Phone: beep...beep.'
+    'You look at your phone.'
+    'It''s an email from the dean himself, saying:'
+    ''
+    '"Dear Student,'
+    'due to your recent misconduct and lack of academic effort,'
+    'we are forced to EXPEL YOU from the university..."'
+    ''
+    '*What the hell? I may have blown up the toilet with a firecracker one time...'
+    ' but is it that much of a deal?* --> you think to yourself.'
+    ''
+    'YOU NEED TO TALK TO THE DEAN!!!'
+    ).
+
+    instructionsText := #(
+    ' '
+    'Instructions: '
+    'go place -> go to the place'
+    'take object -> to take an object to your inventory'
+    'look -> to look around you'
+    'talk person -> to talk to a person'
+    'show respect -> to see how many respect points you have'
+    'show money -> to see how much money you have'
+    'show map -> to see the map of the current floor'
+    'inventory -> to see your current inventory'
+    'instructions -> available instructions'
+    ).
+
+    printLines: anArray [
+        anArray do: [ :string | Transcript show: string; cr ]
+    ]
+
    showIntro [
-        Transcript
-            show: 'Reminder: Screenplay isn''t based on any real situations.'; cr;
-            show: 'Please don''t try copying any part of the game at PW.'; cr;
-            cr;
-            show: '-------------------- Welcome to PARP Adventure Game -------------------'; cr;
-            show: '-----------------------------------------------------------------------'; cr;
-            show: 'At the end of the lecture you wake up in the lecture hall 133 on EiTI campus.'; cr;
-            show: 'Phone: beep...beep.'; cr;
-            show: 'You look at your phone.'; cr;
-            show: 'It''s an email from the dean himself, saying:'; cr;
-            cr;
-            show: '"Dear Student,'; cr;
-            show: 'due to your recent misconduct and lack of academic effort,'; cr;
-            show: 'we are forced to EXPEL YOU from the university..."'; cr;
-            cr;
-            show: '*What the hell? I may have blown up the toilet with a firecracker one time...'; cr;
-            show: ' but is it that much of a deal?* --> you think to yourself.'; cr;
-            cr;
-            show: 'YOU NEED TO TALK TO THE DEAN!!!'; cr.
-
-
-        FileStream stdin nextLine.
+       self printLines: introText.
     ]
 
     showInstructions [
-        Transcript
-            show:'Instructions: '; cr;
-            show: 'go place -> go to the place';cr;
-            show: 'take object -> to take an object to your inventory';cr;
-            show: 'look -> to look around you'; cr;
-            show: 'talk person -> to talk to a person';cr;
-            show: 'show respect -> to see how many respect points you have';cr;
-            show: 'show money -> to see how much money you have';cr;
-            show: 'show map -> to see the map of the current floor';cr;
-            show: 'inventory -> to see your current inventory' ;cr;
-            show: 'instructions -> available instructions' ;cr.
+      self printLines: instructionsText
     ]
 
     readCommand [
@@ -69,10 +78,16 @@ Object subclass: Game [
 
         self showIntro.
 
-        Transcript show: (state currentLocation description); cr.
+        self showInstructions.
+
+        
+        engine look: state.
 
         [ isGameOver ] whileFalse: [
-            cmd := self readCommand.
+
+            Interface prompt.
+            cmd := FileStream stdin nextLine.
+            Transcript cr.
 
             (cmd = 'quit') ifTrue: [
                 isGameOver := true
