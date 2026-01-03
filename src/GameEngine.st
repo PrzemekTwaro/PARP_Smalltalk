@@ -38,6 +38,38 @@ Object subclass: GameEngine [
         ].
     ]
 
+    take: tokens withState: gs [
+        | itemName |
+        (tokens size < 2) ifTrue: [ ^Transcript show: 'Take what?'; cr ].
+
+
+        itemName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
+
+
+        (gs currentLocation objects includesKey: itemName) ifTrue: [
+            gs currentLocation removeObject: itemName.
+            gs inventory add: itemName.
+            Transcript show: 'You took: ', itemName; cr.
+        ] ifFalse: [
+            Transcript show: 'There is no ', itemName, ' here.'; cr.
+    ].
+    ]
+
+    talk: tokens withState: gs [
+        | personName |
+        (tokens size < 2) ifTrue: [ ^Transcript show: 'Talk to whom?'; cr ].
+
+        personName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
+
+        (gs currentLocation people includes: personName) ifTrue: [
+            Transcript show: 'You are talking to ', personName, '...'; cr.
+
+        ] ifFalse: [
+            Transcript show: personName, ' is not here.'; cr.
+        ].
+    ]
+
+
     look: gs [
         Transcript show: gs currentLocation fullDescription; cr.
     ]
