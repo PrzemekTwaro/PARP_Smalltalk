@@ -61,9 +61,14 @@ Object subclass: GameState[
         currentLocation := newLocation
     ]
 
+    allLocations [
+        ^allLocations
+    ]
+
     registerLocation: aLocation [
     allLocations at: (aLocation name) put: aLocation.
     ]
+
     inventory [
         ^inventory
     ]
