@@ -56,16 +56,15 @@ Object subclass: Location [
 
 
     fullDescription [
-        | full sStream |
-        sStream := WriteStream on: (String new).
+        | sStream |
+        sStream := WriteStream on: (String new: 500).
         sStream nextPutAll: '--- '; nextPutAll: name; nextPutAll: ' ---'; cr.
-        sStream nextPutAll: description; cr.
 
-        (people isEmpty) ifFalse: [
-            sStream nextPutAll: 'You see: '.
-            people do: [:p | sStream nextPutAll: p; nextPutAll: ' '].
-            sStream cr.
+        "Output each line of description separately"
+        description linesDo: [:line |
+            sStream nextPutAll: line; cr
         ].
+        sStream cr.
 
         (objects isEmpty) ifFalse: [
             sStream nextPutAll: 'Items here: '.
@@ -73,11 +72,16 @@ Object subclass: Location [
             sStream cr.
         ].
 
-        sStream nextPutAll: 'Available exits: '.
-        directions do: [:d | sStream nextPutAll: '[', d, '] '].
-        sStream cr.
-
         ^sStream contents
+    ]
+
+    descriptionFromLines: aCollection [
+        | sStream |
+        sStream := WriteStream on: (String new: 500).
+        aCollection do: [:line |
+            sStream nextPutAll: line; nl
+        ].
+        description := sStream contents.
     ]
 
     getMapForCurrentFloor [
