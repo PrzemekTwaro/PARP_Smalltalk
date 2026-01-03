@@ -1,99 +1,90 @@
-FileStream fileIn: 'GameState.st'.
-FileStream fileIn: 'Interface.st'.
-FileStream fileIn: 'Items.st'.
 FileStream fileIn: 'Location.st'.
+FileStream fileIn: 'GameState.st'.
+FileStream fileIn: 'FirstFloor.st'.
+
+
 FileStream fileIn: 'GameEngine.st'.
 
 Object subclass: Game [
-    | isGameOver |
-
-    introductionText := #(
-        'A long time ago, in a galaxy far, far away...'
-        ''
-        'It is a period of civil war. Rebel'
-        'spaceships, striking from a hidden'
-        'base, have won their first victory'
-        'against the evil Galactic Empire.'
-        ''
-        'During the battle, Rebel spies managed'
-        'to steal secret plans to the Empire''s'
-        'ultimate weapon, the Death Star, an'
-        'armored space station with enough'
-        'power to destroy an entire planet.'
-        ''
-        'Pursued by the Empire''s sinister agents,'
-        'Princess Leia races home aboard her'
-        'starship, custodian of the stolen plans'
-        'that can save her people and restore'
-        'freedom to the galaxy....'
-        ''
-    ).
-
-    instructionsText := #(
-        'Available commands are:'
-        ''
-        'instructions  -- to see these instructions.'
-        'quit          -- to end the game and quit.'
-        ''
-    ).
+    | isGameOver state engine |
 
     Game class >> new [
-        | g |
-        g := super new.
-        g init.
-        ^g
+        ^super new init
     ]
 
     init [
-        isGameOver := false
+        isGameOver := false.
+
+        state := GameState new.
+        state buildWorld.
+        engine := GameEngine new.
     ]
 
-    "Print strings from array in separate lines."
-    printLines: anArray [
-        anArray do: [ :string | Transcript show: string; cr ]
+   showIntro [
+        Transcript
+            show: 'Reminder: Screenplay isn''t based on any real situations.'; cr;
+            show: 'Please don''t try copying any part of the game at PW.'; cr;
+            cr;
+            show: '-------------------- Welcome to PARP Adventure Game -------------------'; cr;
+            show: '-----------------------------------------------------------------------'; cr;
+            show: 'At the end of the lecture you wake up in the lecture hall 133 on EiTI campus.'; cr;
+            show: 'Phone: beep...beep.'; cr;
+            show: 'You look at your phone.'; cr;
+            show: 'It''s an email from the dean himself, saying:'; cr;
+            cr;
+            show: '"Dear Student,'; cr;
+            show: 'due to your recent misconduct and lack of academic effort,'; cr;
+            show: 'we are forced to EXPEL YOU from the university..."'; cr;
+            cr;
+            show: '*What the hell? I may have blown up the toilet with a firecracker one time...'; cr;
+            show: ' but is it that much of a deal?* --> you think to yourself.'; cr;
+            cr;
+            show: 'YOU NEED TO TALK TO THE DEAN!!!'; cr.
+
+
+        FileStream stdin nextLine.
     ]
 
-    printIntroduction [
-       self printLines: introductionText.
-    ]
-
-    printInstructions [
-        self printLines: instructionsText.
+    showInstructions [
+        Transcript
+            show:'Instructions: '; cr;
+            show: 'go place -> go to the place';cr;
+            show: 'take object -> to take an object to your inventory';cr;
+            show: 'look -> to look around you'; cr;
+            show: 'talk person -> to talk to a person';cr;
+            show: 'show respect -> to see how many respect points you have';cr;
+            show: 'show money -> to see how much money you have';cr;
+            show: 'show map -> to see the map of the current floor';cr;
+            show: 'inventory -> to see your current inventory' ;cr;
+            show: 'instructions -> available instructions' ;cr.
     ]
 
     readCommand [
         Transcript show: '> '.
-        ^ FileStream stdin nextLine
+        ^FileStream stdin nextLine
     ]
 
-    "Run the game."
     run [
-        | cmd isUnknown |
+        | cmd |
 
-        self printIntroduction.
-        self printInstructions.
+        self showIntro.
 
-        "Game loop."
-        [isGameOver] whileFalse: [
+        Transcript show: (state currentLocation description); cr.
 
-            isUnknown := true.
+        [ isGameOver ] whileFalse: [
             cmd := self readCommand.
 
-            cmd = 'instructions' ifTrue: [
-                self printInstructions.
-                isUnknown := false
-            ].
+            (cmd = 'quit') ifTrue: [
+                isGameOver := true
+            ] ifFalse: [
 
-            cmd = 'quit' ifTrue: [
-                isGameOver := true.
-                isUnknown := false
+                engine process: cmd withState: state.
             ].
+        ].
 
-            isUnknown ifTrue: [
-                self printLines: #('Unknown command.' '')
-            ]
-        ]
+        Transcript show: 'The end of the game!'; cr.
     ]
 ]
+
 
 Game new run.
