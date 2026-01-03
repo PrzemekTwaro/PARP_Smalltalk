@@ -38,21 +38,19 @@ Object subclass: GameEngine [
         ].
     ]
 
-    take: tokens withState: gs [
+   take: tokens withState: gs [
         | itemName |
-        (tokens size < 2) ifTrue: [ ^Transcript show: 'Take what?'; cr ].
-
+        (tokens size < 2) ifTrue: [ ^Interface message: 'Take what?' ].
 
         itemName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
 
-
         (gs currentLocation objects includesKey: itemName) ifTrue: [
             gs currentLocation removeObject: itemName.
-            gs inventory add: itemName.
-            Transcript show: 'You took: ', itemName; cr.
+            gs inventory add: (Item newNamed: itemName).
+            Interface message: ('You took: ', itemName).
         ] ifFalse: [
-            Transcript show: 'There is no ', itemName, ' here.'; cr.
-    ].
+            Interface message: ('There is no ', itemName, ' here.').
+        ].
     ]
 
     talk: tokens withState: gs [
@@ -62,28 +60,56 @@ Object subclass: GameEngine [
         personName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
 
         (gs currentLocation people includes: personName) ifTrue: [
-            Transcript show: 'You are talking to ', personName, '...'; cr.
+            self startConversationWith: personName state: gs.
 
         ] ifFalse: [
-            Transcript show: personName, ' is not here.'; cr.
+            Interface message: (personName, ' is not here.').
+        ].
+    ]
+
+    startConversationWith: aName state: gs [
+
+        (aName = 'student 133') ifTrue: [
+            Interface message: 'Student: You know what, I think I''m done with this class.'.
+            Interface message: 'Student: It is sooo boring, most people can''t take it anymore.'.
+            Interface message: 'You: Yeah, I totally agree with you.'.
+            Interface message: 'You: Bro I got this weird message from our faculty, look.'.
+            Interface message: 'Student: Oh damn, It doesn''t look good. Better go talk to the Dean bro...'.
+
+        ^self
+
+
         ].
     ]
 
 
     look: gs [
-        Transcript show: gs currentLocation fullDescription; cr.
+        | loc |
+        loc := gs currentLocation.
+
+        Interface description: loc description.
+
+        (loc objects isEmpty) ifFalse: [
+            Transcript show: 'Items here: '.
+            loc objects keys do: [:o | Transcript show: o; show: ', '].
+            Transcript cr.
+        ].
+        Transcript cr.
+
     ]
 
     showMoney: gs [
-        Transcript show: 'Balance: ', gs money printString, ' zl'; cr.
+        Interface stat: gs money label: 'Money'.
     ]
 
     showRespect: gs [
-        Transcript show: 'Respect: ', gs respect printString; cr.
+        Interface stat: gs respect label: 'Respect'.
     ]
 
-    showInventory: gs [
-        Transcript show: 'Inventory: ', gs inventory asArray printString; cr.
+   showInventory: gs [
+    | names |
+    names := gs inventory collect: [:item | item name].
+    Transcript show: 'Inventory: ', names asArray printString; cr.
     ]
 
     showMap: gs [
