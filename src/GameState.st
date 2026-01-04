@@ -7,7 +7,7 @@ Object subclass: GameState[
     ]
 
     initialize [
-        money := 100.
+        money := 200.
         respect := 0.
         inventory := OrderedCollection new.
         allLocations := Dictionary new.
@@ -17,6 +17,7 @@ Object subclass: GameState[
 
     buildWorld [
         self buildFirstFloor.
+        self buildBasement.
 
         currentLocation := allLocations at: 'lecture 133' ifAbsent: [
         Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
