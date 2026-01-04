@@ -1,6 +1,6 @@
 
 Object subclass: GameState[
-    |money respect currentLocation allLocations inventory talkMap |
+    |money respect currentLocation allLocations inventory talkMap events |
 
     GameState class >> new[
         ^super new initialize
@@ -12,6 +12,7 @@ Object subclass: GameState[
         inventory := OrderedCollection new.
         allLocations := Dictionary new.
         talkMap := Dictionary new.
+        events := Set new.
 
 
     ]
@@ -82,6 +83,14 @@ Object subclass: GameState[
 
     talkBlockFor: aName [
         ^ talkMap at: aName ifAbsent: [ nil ]
+    ]
+
+    hasEvent: aString [
+        ^events includes: aString
+    ]
+
+    addEvent: aString [
+        events add: aString.
     ]
 
 ]

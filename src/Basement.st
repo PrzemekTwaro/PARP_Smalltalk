@@ -27,7 +27,43 @@ buildBasement
     chill_zone addPerson: 'cool guy'.
 
     self onTalkTo: 'cool guy' put: [:gs |
+        | choice hasWaffleQuest |
         Dialog printDialog: 'You: Hey, how are you doing?'.
+        (gs respect < 50) 
+        ifTrue: [ Dialog printDialog: 'cool guy: What do you want?' ]
+        ifFalse: [ Dialog printDialog: 'cool guy: Yoooo man. Good.' ].
+        Transcript show: '1. Have you heard what Mariusz Zajac said about probability today?'; cr.
+        Transcript show: '2. When does the lecture start?'; cr.
+
+        hasWaffleQuest := gs hasEvent: 'waffleQuest'.
+        
+        hasWaffleQuest ifTrue: [
+            Transcript show: '3. Do you know where can I find ingredients for waffles?'; cr.
+            choice := Dialog getChoiceFrom: 1 to: 3.
+        ] ifFalse: [
+            choice := Dialog getChoiceFrom: 1 to: 2.
+        ].
+
+        choice = 1 ifTrue: [
+            Dialog printDialog: 'You: Have you heard what Mariusz Zajac said about probability today? It was so fascinating.'.
+            Dialog printDialog: 'You: I believe that everyone could gain valuable knowledge from him.'.
+            Dialog printDialog: 'cool guy: Man, the only thing I know is that probability of you being kicked out of this school is high.'.
+            gs addRespect: -1.
+        ].
+
+        choice = 2 ifTrue: [
+            Dialog printDialog: 'You: When does the lecture start?'.
+            Dialog printDialog: 'cool guy: I don''t know man. Probably tomorrow.'.
+        ].
+
+        (choice = 3 and: [hasWaffleQuest]) ifTrue: [
+            Dialog printDialog: 'You: Do you know where I can find ingredients for waffles?'.
+            Dialog printDialog: 'cool guy: Yeah my friend has some flour.'.
+            Dialog printDialog: 'cool guy: We were supposed to use it yesterday but we didn''t, so you can take it.'.
+            Dialog printDialog: 'cool guy: He is on the first floor, corridor D.'.
+            Dialog printDialog: 'You: Thanks.'.
+            Dialog printDialog: 'cool guy: No problem, also if I were you, I would keep few meters'' distance from him.'.
+        ].
     ].
 
 " CORRIDOR C"
