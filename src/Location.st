@@ -96,6 +96,12 @@ Object subclass: Location [
         [womens toilet]--[left corridor]-----[corridor D]-----[corridor E]----[corridor F]-----[right corridor]
                                                             [deans office]'
             ].
+        (floor = 'Basement') ifTrue: [
+            ^ '
+            [left_elevator]                  [wrs]                                         [right_elevator]
+            [left wing]-----[corridor A]-----[corridor B]----[corridor C]---[chill zone]---[right wing]"
+                                             [lab 09]        [restroom]'
+        ].
             ^ 'No map available for this floor.'
     ]
 ]

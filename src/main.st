@@ -55,6 +55,7 @@ Object subclass: Game [
     'show money -> to see how much money you have'
     'show map -> to see the map of the current floor'
     'inventory -> to see your current inventory'
+    'check object -> investigate the object'
     'instructions -> available instructions'
     'quit -> to quit the game'
     ).

@@ -1,7 +1,8 @@
 !GameState methodsFor: 'world building'!
 
 buildBasement
-    | right_wing chill_zone corridor_C restroom corridor_B wrs lab_09 corridor_A left_wing |
+    | right_wing chill_zone corridor_C restroom corridor_B wrs lab_09 corridor_A
+    left_wing talkBaldGuyRewarded |
 
 " RIGHT WING "
 
@@ -76,6 +77,34 @@ buildBasement
     ).
     corridor_C floor: 'Basement'.
     corridor_C addNeighbor: 'chill zone'; addNeighbor: 'restroom'; addNeighbor: 'corridor B'.
+    corridor_C addPerson: 'bald guy'.
+
+    talkBaldGuyRewarded := [:gs |
+        (gs hasEvent: 'ratKicked') 
+            ifTrue: [ Dialog printDialog: 'bald guy: Once again, thank you.' ]
+            ifFalse: [ Dialog printDialog: 'bald guy: Thank you, but dont show near me.' ].
+    ].
+
+    self onTalkTo: 'bald guy' put: [:gs |
+        (gs hasEvent: 'ratKicked') ifTrue: [
+            Dialog printDialog: 'bald guy: Thank you. I was always scared of rats.'.
+            gs addRespect: 10.
+            gs updateTalk: 'bald guy' with: talkBaldGuyRewarded.
+        ] ifFalse: [
+            (gs hasEvent: 'talked_to_rat') ifTrue: [
+                Dialog printDialog: 'bald guy: I heard that you spoke to that rat. You sick weirdo.'.
+                gs addRespect: 5.
+                gs updateTalk: 'bald guy' with: talkBaldGuyRewarded.
+            ] ifFalse: [
+                Dialog printDialog: 'You: Is there a queue to the toilet?'.
+                Dialog printDialog: 'bald guy: Yeah I want to use it but there is a rat.'.
+            ].
+        ].
+    ].
+
+
+
+" RESTROOM "
 
     restroom := Location new.
     restroom name: 'restroom'.
@@ -86,6 +115,12 @@ buildBasement
     ).
     restroom floor: 'Basement'.
     restroom addNeighbor: 'corridor C'.
+    restroom addPerson: 'rat'.
+    restroom addObject: (Item newNamed: 'piece of paper').
+
+
+" CORRIDOR B "
+
 
     corridor_B := Location new.
     corridor_B name: 'corridor B'.
@@ -95,6 +130,9 @@ buildBasement
     corridor_B floor: 'Basement'.
     corridor_B addNeighbor: 'corridor C'; addNeighbor: 'corridor A'; addNeighbor: 'wrs'; addNeighbor: 'lab 09'.
 
+
+
+" WRS "
     wrs := Location new.
     wrs name: 'wrs'.
     wrs descriptionFromLines: #(
@@ -104,6 +142,10 @@ buildBasement
     ).
     wrs floor: 'Basement'.
     wrs addNeighbor: 'corridor B'.
+
+
+
+" LAB 09 "
 
     lab_09 := Location new.
     lab_09 name: 'lab 09'.
@@ -117,6 +159,9 @@ buildBasement
     lab_09 floor: 'Basement'.
     lab_09 addNeighbor: 'corridor B'.
 
+
+" CORRIDOR A "
+
     corridor_A := Location new.
     corridor_A name: 'corridor A'.
     corridor_A descriptionFromLines: #(
@@ -126,6 +171,22 @@ buildBasement
     ).
     corridor_A floor: 'Basement'.
     corridor_A addNeighbor: 'corridor B'; addNeighbor: 'left wing'.
+    corridor_A addPerson: 'programmers'.
+
+    self onTalkTo: 'programmers' put: [:gs |
+        (gs hasEvent: 'waffleQuestCompleted') ifTrue: [
+            Dialog printDialog: 'You: There are waffles in wrs.'.
+            Dialog printDialog: 'programmers: hmmmmm......'.
+        ] ifFalse: [
+            Dialog printDialog: 'You: Hey, I was wondering what you are you working on. Can you tell me something?'.
+            Dialog printDialog: 'programmers: ...'.
+            Dialog printDialog: 'You: i see you are not really talkative.'.
+            Dialog printDialog: 'programmers: ...'.
+            Dialog printDialog: 'You: well...'.
+        ].
+    ].
+
+" LEFT WING "
 
     left_wing := Location new.
     left_wing name: 'left wing'.

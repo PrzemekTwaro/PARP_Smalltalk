@@ -22,7 +22,7 @@ Object subclass: GameState[
         self buildBasement.
         self buildElevators.
 
-        currentLocation := allLocations at: 'chill zone' ifAbsent: [
+        currentLocation := allLocations at: 'corridor B' ifAbsent: [
         Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
         nil.
         ].
@@ -85,6 +85,9 @@ Object subclass: GameState[
         ^ talkMap at: aName ifAbsent: [ nil ]
     ]
 
+    updateTalk: aName with: aBlock [
+        talkMap at: aName put: aBlock.
+    ]
     hasEvent: aString [
         ^events includes: aString
     ]

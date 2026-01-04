@@ -13,7 +13,7 @@ Object subclass: GameEngine [
         command = 'talk' ifTrue: [ ^self talk: tokens withState: gs ].
         command = 'inventory' ifTrue: [ ^self showInventory: gs ].
         command = 'instructions' ifTrue: [ ^self showInstructions ].
-
+        command = 'check' ifTrue: [ ^self check: tokens withState: gs ].
 
         (input = 'show respect') ifTrue: [ ^self showRespect: gs ].
         (input = 'show money') ifTrue: [ ^self showMoney: gs ].
@@ -48,6 +48,9 @@ Object subclass: GameEngine [
             gs currentLocation removeObject: itemName.
             gs inventory add: (Item newNamed: itemName).
             Interface message: ('You took: ', itemName).
+            itemName = 'piece of paper' ifTrue: [
+                self check: tokens withState: gs.
+            ].
         ] ifFalse: [
             Interface message: ('There is no ', itemName, ' here.').
         ].
@@ -87,7 +90,7 @@ Object subclass: GameEngine [
         textMap := gs currentLocation getMapForCurrentFloor.
         Transcript cr; show: textMap; cr;cr.
     ]
-
+    " chyba nieużywane "
     showInstructions [
         Transcript
             show:'Instructions: '; cr;
@@ -99,6 +102,7 @@ Object subclass: GameEngine [
             show: 'show money -> to see how much money you have';cr;
             show: 'show map -> to see the map of the current floor';cr;
             show: 'inventory -> to see your current inventory' ;cr;
+            show: 'check object . -> investigate the object' ;cr;
             show: 'instructions -> available instructions' ;cr.
     ]
 
@@ -115,5 +119,30 @@ Object subclass: GameEngine [
     ] ifFalse: [
         Interface message: (personName, ' is not here.').
     ].
+    ]
+
+    check: tokens withState: gs [
+        | itemName item |
+        (tokens size < 2) ifTrue: [ ^Transcript show: 'Check what?'; cr ].
+        
+        "Łączymy tokeny w nazwę przedmiotu, np. #('check' 'piece' 'of' 'paper') -> 'piece of paper'"
+        itemName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
+        
+        itemName = 'piece of paper' ifTrue: [
+            item := gs inventory 
+                detect: [:obj | obj name = 'piece of paper'] 
+                ifNone: [ nil ].
+
+            item notNil ifTrue: [
+                Dialog printDialog: 'You look closely at the note...'.
+                Dialog printDialog: '''code is 1234ABC'' is written on paper'.
+            ] ifFalse: [
+                Transcript show: 'You don''t have that piece of paper to investigate.'; cr.
+            ].
+            ^self
+        ].
+
+        Transcript show: 'You don''t find anything unusual about that.'; cr.
+        ^self
     ]
 ]
