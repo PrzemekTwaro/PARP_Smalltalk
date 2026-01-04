@@ -2,7 +2,8 @@
 
 buildBasement
     | right_wing chill_zone corridor_C restroom corridor_B wrs lab_09 corridor_A
-    left_wing talkBaldGuyRewarded talkWrsGirlQuest talkWrsGirlFinished |
+    left_wing talkBaldGuyRewarded talkWrsGirlQuest talkWrsGirlFinished talkTobiasQuest
+    talkTobiasFull handleTobiasResponse |
 
 " RIGHT WING "
 
@@ -207,6 +208,107 @@ buildBasement
     ).
     lab_09 floor: 'Basement'.
     lab_09 addNeighbor: 'corridor B'.
+    lab_09 addPerson: 'Tobias'.
+
+
+    handleTobiasResponse := [:gs |
+        | choice hasWaffles |
+        hasWaffles := gs inventory anySatisfy: [:item | item name = 'waffles'].
+        
+        Transcript show: '1. Yeah'; cr.
+        Transcript show: '2. Ok'; cr.
+        Transcript show: '3. Nice'; cr.
+        hasWaffles ifTrue: [ Transcript show: '4. (Give him waffles)'; cr ].
+
+        choice := Dialog getChoiceFrom: 1 to: (hasWaffles ifTrue: [4] ifFalse: [3]).
+
+        choice = 1 ifTrue: [ Dialog printDialog: 'You: yeah' ].
+        choice = 2 ifTrue: [ Dialog printDialog: 'You: ok' ].
+        choice = 3 ifTrue: [ Dialog printDialog: 'You: nice' ].
+        
+        (choice = 4 and: [hasWaffles]) ifTrue: [
+            Dialog printDialog: 'You: Hey, I got you some waffles?'.
+            Dialog printDialog: 'Tobias: WHAT?! FOR ME?! Are you serious right now?!'.
+            Dialog printDialog: 'Tobias: *grabs the waffles, almost knocking you over*'.
+            Dialog printDialog: 'Tobias: Ohhh, these waffles are DELICIOUS!!! Look at them!'.
+            Dialog printDialog: 'Tobias: You are the best, you know that? I knew it the moment I saw you.'.
+            Dialog printDialog: 'Tobias: We are like... soulmates! Waffle-soulmates! Don''t you think?'.
+            Dialog printDialog: 'Tobias: You HAVE to tell me where you got these. No, wait, don''t.'.
+            Dialog printDialog: 'Tobias: We should go get waffles together every day. Every. Single. Day.'.
+            Dialog printDialog: 'Tobias: I''ll call you at 5 AM tomorrow, okay? We''ll have a waffle-breakfast-meeting!'.
+            Dialog printDialog: 'Tobias: Oh... but I don''t feel so good now. My stomach hurts.'.
+            Dialog printDialog: 'Tobias: I guess I ate something bad yesterday...'.
+            Dialog printDialog: 'Tobias: I have to go, but I WILL be back!'.
+            Dialog printDialog: 'Tobias: SEE YOU IN FIVE MINUTES! OR THREE! WAIT FOR ME!'.
+            Dialog printDialog: '*Tobias was not seen for a week.*'.
+
+            gs inventory: (gs inventory reject: [:it | it name = 'waffles']).
+            gs addEvent: 'tobias_dead'.
+            (gs allLocations at: 'lab 09') removePerson: 'Tobias'.
+            (gs allLocations at: 'lab 09') description: 'You enter lab 09. This time you don''t see Tobias.'.
+            
+        ].
+        gs. 
+    ].
+
+    talkTobiasFull := [:gs |
+        Dialog printDialog: 'Tobias: Oh my dear friend.'.
+        Dialog printDialog: 'Tobias: How thankfull i am for your support.'.
+        Dialog printDialog: 'Tobias: I am here anytime you need me.'.
+        Dialog printDialog: 'Tobias: Remember if you need something just say.'.
+        Dialog printDialog: 'Tobias: You rescued me.'.
+
+        handleTobiasResponse value: gs.
+
+        (gs hasEvent: 'tobias_dead') ifFalse: [
+            Dialog printDialog: 'Tobias: I mean i am really glad that i crossed paths with you.'.
+            Dialog printDialog: 'Tobias: Who knew what could happen if i didn''t log in.'.
+            Dialog printDialog: 'Tobias: i hope i will never have troubles like this.'.
+            Dialog printDialog: 'Tobias: hah! Of corse i will not have any problems with a friend like you'.
+            
+            handleTobiasResponse value: gs.
+        ].
+
+        (gs hasEvent: 'tobias_dead') ifFalse: [
+            Dialog printDialog: 'Tobias: You are like a brother to me.'.
+            Dialog printDialog: 'Tobias: about brothers, i hope mine will grow up and become like you.'.
+            Dialog printDialog: 'Tobias: now he is just 10.'.
+            Dialog printDialog: 'Tobias: not like my sister, she is 12'.
+            Dialog printDialog: 'Tobias: oh i have a funny story about her.'.
+            
+            handleTobiasResponse value: gs.
+        ].
+
+        (gs hasEvent: 'tobias_dead') ifFalse: [
+            Dialog printDialog: 'You: i have to go...'.
+        ].
+    ].
+
+    talkTobiasQuest := [:gs |
+        | pass |
+        Dialog printDialog: 'Tobias: Did you find it? Try!'.
+        Transcript show: 'Type password: '; cr.
+        pass := stdin nextLine. "Pobieranie hasła z konsoli"
+
+        (pass = '1234ABC') ifTrue: [
+            Dialog printDialog: 'Tobias: UNBELIEVABLE! You found it!'.
+            (gs allLocations at: 'lab 09') description: 'You enter lab 09. Tobias works on his computer.'.
+            gs addRespect: 30.
+            gs updateTalk: 'Tobias' with: talkTobiasFull.
+            talkTobiasFull value: gs.
+        ] ifFalse: [
+            Dialog printDialog: 'Tobias: ...No, that''s not it.'.
+        ].
+    ].
+
+    self onTalkTo: 'Tobias' put: [:gs |
+        Dialog printDialog: 'You: Something wrong?'.
+        Dialog printDialog: 'Tobias: yeah i dont remember my password to the lab computer.'.
+        Dialog printDialog: 'Tobias: i had it written on a small piece of paper but i have lost it.'.
+        
+        (gs allLocations at: 'lab 09') description: 'You enter lab 09. Tobias sits looking at his screen.'.
+        gs updateTalk: 'Tobias' with: talkTobiasQuest.
+    ].
 
 
 " CORRIDOR A "

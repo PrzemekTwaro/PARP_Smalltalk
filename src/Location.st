@@ -51,6 +51,9 @@ Object subclass: Location [
     addPerson: aName [
         people add: aName.
     ]
+    removePerson: aName [
+        people remove: aName ifAbsent: [ ^self ].
+    ]
 
     people [ ^people ]
 
