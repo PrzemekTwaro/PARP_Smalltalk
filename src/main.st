@@ -3,6 +3,7 @@ FileStream fileIn: 'Location.st'.
 FileStream fileIn: 'GameState.st'.
 FileStream fileIn: 'FirstFloor.st'.
 FileStream fileIn: 'Basement.st'.
+FileStream fileIn: 'Elevators.st'.
 FileStream fileIn: 'Interface.st'.
 
 FileStream fileIn: 'GameEngine.st'.

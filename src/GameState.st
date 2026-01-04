@@ -18,6 +18,7 @@ Object subclass: GameState[
     buildWorld [
         self buildFirstFloor.
         self buildBasement.
+        self buildElevators.
 
         currentLocation := allLocations at: 'lecture 133' ifAbsent: [
         Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
