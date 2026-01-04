@@ -2,7 +2,7 @@
 
 buildBasement
     | right_wing chill_zone corridor_C restroom corridor_B wrs lab_09 corridor_A
-    left_wing talkBaldGuyRewarded |
+    left_wing talkBaldGuyRewarded talkWrsGirlQuest talkWrsGirlFinished |
 
 " RIGHT WING "
 
@@ -142,7 +142,56 @@ buildBasement
     ).
     wrs floor: 'Basement'.
     wrs addNeighbor: 'corridor B'.
+    wrs addPerson: 'wrs girl'.
 
+    talkWrsGirlFinished := [:gs |
+        Dialog printDialog: 'wrs girl: Good job!!!'.
+        Dialog printDialog: 'wrs girl: tell everyone about our waffles.'.
+    ].
+
+    self onTalkTo: 'wrs girl finished' put: talkWrsGirlFinished.
+
+
+    talkWrsGirlQuest := [:gs |
+        | hasFlour hasSugar hasMilk |
+        
+        hasFlour := gs inventory anySatisfy: [:item | item name = 'bag of flour'].
+        hasSugar := gs inventory anySatisfy: [:item | item name = 'sugar'].
+        hasMilk  := gs inventory anySatisfy: [:item | item name = 'rotten milk'].
+
+        (hasFlour and: [hasSugar and: [hasMilk]]) ifTrue: [
+            Dialog printDialog: 'wrs girl: oh you managed to find them all.'.
+            Dialog printDialog: 'wrs girl: now we can make some waffles.'.
+            Transcript show: 'Hint:'; cr.
+            Transcript show: 'Type: create waffles'; cr; cr.
+        ] ifFalse: [
+            Dialog printDialog: 'wrs girl: It looks like you haven''t found all of the ingredients yet.'.
+            Dialog printDialog: 'wrs girl: you are missing: '.
+            
+            hasFlour ifFalse: [ Dialog printDialog: '- flour' ].
+            hasSugar ifFalse: [ Dialog printDialog: '- sugar' ].
+            hasMilk  ifFalse: [ Dialog printDialog: '- milk' ].
+        ].
+    ].
+
+    self onTalkTo: 'wrs girl' put: [:gs |
+        Dialog printDialog: 'wrs girl: OH YOU ARE FINALLY HERE!!!'.
+        Dialog printDialog: 'You: ?'.
+        Dialog printDialog: 'wrs girl: TODAY IS WAFFLE DAY! UNFORTUNATELY NO ONE THOUGHT ABOUT BRINGING THE INGREDIENTS.'.
+        Dialog printDialog: 'wrs girl: ....I am not even a part of it. Who do you think i am?'.
+        Dialog printDialog: 'wrs girl: Just go already. We need milk, sugar and flour.'.
+
+        gs addMoney: 20.
+
+        Dialog printDialog: 'wrs girl: Here! take that money and buy some sugar in the caffe. I dont know where the other ingredients are'.
+        Dialog printDialog: '*She has to be on some drugs*'.
+
+        gs addEvent: 'waffleQuest'.
+        
+        (gs allLocations at: 'wrs') description: 'You enter wrs. The wrs girl is waiting for you.'.
+
+        gs updateTalk: 'wrs girl' with: talkWrsGirlQuest.
+    ].
 
 
 " LAB 09 "

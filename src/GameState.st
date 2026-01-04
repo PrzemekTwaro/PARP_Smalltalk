@@ -10,11 +10,13 @@ Object subclass: GameState[
         money := 200.
         respect := 0.
         inventory := OrderedCollection new.
+        inventory add: (Item newNamed: 'rotten milk').
+        inventory add: (Item newNamed: 'sugar').
+        inventory add: (Item newNamed: 'bag of flour').
         allLocations := Dictionary new.
         talkMap := Dictionary new.
         events := Set new.
-
-
+        events add: 'rottenMilkInChest'.
     ]
 
     buildWorld [
@@ -77,6 +79,10 @@ Object subclass: GameState[
         ^inventory
     ]
 
+    inventory: aCollection [
+        inventory := aCollection
+    ]
+
     onTalkTo: aName put: aBlock [
         talkMap at: aName put: aBlock.
     ]
@@ -94,6 +100,9 @@ Object subclass: GameState[
 
     addEvent: aString [
         events add: aString.
+    ]
+    removeEvent: aString [
+        events remove: aString ifAbsent: [ ^self ].
     ]
 
 ]

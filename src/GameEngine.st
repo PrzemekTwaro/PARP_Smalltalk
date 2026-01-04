@@ -14,10 +14,12 @@ Object subclass: GameEngine [
         command = 'inventory' ifTrue: [ ^self showInventory: gs ].
         command = 'instructions' ifTrue: [ ^self showInstructions ].
         command = 'check' ifTrue: [ ^self check: tokens withState: gs ].
+        command = 'open' ifTrue: [ ^self open: tokens withState: gs ].
 
         (input = 'show respect') ifTrue: [ ^self showRespect: gs ].
         (input = 'show money') ifTrue: [ ^self showMoney: gs ].
         (input = 'show map') ifTrue: [ ^self showMap: gs ].
+        (input = 'create waffles') ifTrue: [ ^self createWaffles: gs ].
 
         Transcript show: 'Unknown command.'; cr.
     ]
@@ -114,7 +116,7 @@ Object subclass: GameEngine [
     (gs currentLocation people includes: personName) ifTrue: [
         talkBlock := gs talkBlockFor: personName.
         talkBlock notNil 
-            ifTrue: [ talkBlock value: gs ] "Uruchamia dialog przypisany w pliku piętra"
+            ifTrue: [ talkBlock value: gs ] 
             ifFalse: [ Interface message: personName, ' has nothing to say.' ].
     ] ifFalse: [
         Interface message: (personName, ' is not here.').
@@ -125,7 +127,6 @@ Object subclass: GameEngine [
         | itemName item |
         (tokens size < 2) ifTrue: [ ^Transcript show: 'Check what?'; cr ].
         
-        "Łączymy tokeny w nazwę przedmiotu, np. #('check' 'piece' 'of' 'paper') -> 'piece of paper'"
         itemName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
         
         itemName = 'piece of paper' ifTrue: [
@@ -143,6 +144,76 @@ Object subclass: GameEngine [
         ].
 
         Transcript show: 'You don''t find anything unusual about that.'; cr.
+        ^self
+    ]
+    open: tokens withState: gs [
+        | itemName choice |
+        (tokens size < 2) ifTrue: [ ^Transcript show: 'Open what?'; cr ].
+        itemName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
+
+        (itemName = 'chest') ifTrue: [
+            (gs currentLocation name = 'left wing') ifTrue: [
+                (gs hasEvent: 'rottenMilkInChest') ifTrue: [
+                    Transcript show: 'There is a bottle of milk inside.';cr.
+                    Transcript show: 'It looks like it had been there since last year. It''s not safe to take it.';cr.
+                    
+                    (gs hasEvent: 'waffle_task') ifTrue: [
+                        Dialog printDialog: '*We need that milk so we can make waffles...*'.
+                    ].
+
+                    Transcript show: '1. take it'; cr.
+                    Transcript show: '2. leave it'; cr.
+
+                    choice := Dialog getChoiceFrom: 1 to: 2.
+
+                    choice = 1 ifTrue: [
+                        Transcript show: 'You took it.';cr.
+                        gs inventory add: (Item newNamed: 'rotten milk').
+                        gs removeEvent: 'rottenMilkInChest'.
+                    ] ifFalse: [
+                        Transcript show: 'Better not.';cr.
+                    ].
+                ] ifFalse: [
+                    Transcript show: 'It looks like there is nothing here.';cr.
+                ].
+            ] ifFalse: [
+                Transcript show: 'There is no chest here.'; cr.
+            ].
+            ^self
+        ].
+
+        Transcript show: 'You can''t open that.'; cr.
+        ^self
+    ]
+    createWaffles: gs [
+        | hasFlour hasSugar hasMilk isAtWrs wrsLoc |
+        
+        hasFlour := gs inventory anySatisfy: [:item | item name = 'bag of flour'].
+        hasSugar := gs inventory anySatisfy: [:item | item name = 'sugar'].
+        hasMilk  := gs inventory anySatisfy: [:item | item name = 'rotten milk'].
+        isAtWrs  := gs currentLocation name = 'wrs'.
+
+        (isAtWrs and: [hasFlour and: [hasSugar and: [hasMilk]]]) ifTrue: [
+            Dialog printDialog: 'wrs girl: NICE!!!'.
+            Dialog printDialog: 'wrs girl: Now you can spread the information about our waffles.'.
+            Dialog printDialog: 'wrs girl: Also take some for yourself.'.
+
+            gs inventory: (gs inventory reject: [:item | 
+                #('bag of flour' 'sugar' 'rotten milk') includes: item name]).
+
+            gs inventory add: (Item newNamed: 'waffles').
+            gs removeEvent: 'waffleQuest'.
+            gs addEvent: 'waffleQuestCompleted'.
+            gs addRespect: 100.
+
+            wrsLoc := gs allLocations at: 'wrs'.
+            wrsLoc description: 'You enter wrs. It smells like fresh waffles. The wrs girl is here'.
+
+            gs updateTalk: 'wrs girl' with: (gs talkBlockFor: 'wrs girl finished').
+
+        ] ifFalse: [
+            Transcript show: 'You can''t do that here or you don''t have all ingredients!'; cr; cr.
+        ].
         ^self
     ]
 ]
