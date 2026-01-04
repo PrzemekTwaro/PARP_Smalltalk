@@ -53,36 +53,6 @@ Object subclass: GameEngine [
         ].
     ]
 
-    talk: tokens withState: gs [
-        | personName |
-        (tokens size < 2) ifTrue: [ ^Transcript show: 'Talk to whom?'; cr ].
-
-        personName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
-
-        (gs currentLocation people includes: personName) ifTrue: [
-            self startConversationWith: personName state: gs.
-
-        ] ifFalse: [
-            Interface message: (personName, ' is not here.').
-        ].
-    ]
-
-    startConversationWith: aName state: gs [
-
-        (aName = 'student 133') ifTrue: [
-            Interface message: 'Student: You know what, I think I''m done with this class.'.
-            Interface message: 'Student: It is sooo boring, most people can''t take it anymore.'.
-            Interface message: 'You: Yeah, I totally agree with you.'.
-            Interface message: 'You: Bro I got this weird message from our faculty, look.'.
-            Interface message: 'Student: Oh damn, It doesn''t look good. Better go talk to the Dean bro...'.
-
-        ^self
-
-
-        ].
-    ]
-
-
     look: gs [
         | loc |
         loc := gs currentLocation.
@@ -130,5 +100,20 @@ Object subclass: GameEngine [
             show: 'show map -> to see the map of the current floor';cr;
             show: 'inventory -> to see your current inventory' ;cr;
             show: 'instructions -> available instructions' ;cr.
+    ]
+
+    talk: tokens withState: gs [
+    | personName talkBlock |
+    (tokens size < 2) ifTrue: [ ^Transcript show: 'Talk to whom?'; cr ].
+    personName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
+
+    (gs currentLocation people includes: personName) ifTrue: [
+        talkBlock := gs talkBlockFor: personName.
+        talkBlock notNil 
+            ifTrue: [ talkBlock value: gs ] "Uruchamia dialog przypisany w pliku piętra"
+            ifFalse: [ Interface message: personName, ' has nothing to say.' ].
+    ] ifFalse: [
+        Interface message: (personName, ' is not here.').
+    ].
     ]
 ]

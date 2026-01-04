@@ -1,6 +1,6 @@
 
 Object subclass: GameState[
-    |money respect currentLocation allLocations inventory |
+    |money respect currentLocation allLocations inventory talkMap |
 
     GameState class >> new[
         ^super new initialize
@@ -11,6 +11,7 @@ Object subclass: GameState[
         respect := 0.
         inventory := OrderedCollection new.
         allLocations := Dictionary new.
+        talkMap := Dictionary new.
 
 
     ]
@@ -20,7 +21,7 @@ Object subclass: GameState[
         self buildBasement.
         self buildElevators.
 
-        currentLocation := allLocations at: 'lecture 133' ifAbsent: [
+        currentLocation := allLocations at: 'chill zone' ifAbsent: [
         Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
         nil.
         ].
@@ -73,6 +74,14 @@ Object subclass: GameState[
 
     inventory [
         ^inventory
+    ]
+
+    onTalkTo: aName put: aBlock [
+        talkMap at: aName put: aBlock.
+    ]
+
+    talkBlockFor: aName [
+        ^ talkMap at: aName ifAbsent: [ nil ]
     ]
 
 ]

@@ -5,7 +5,7 @@ FileStream fileIn: 'FirstFloor.st'.
 FileStream fileIn: 'Basement.st'.
 FileStream fileIn: 'Elevators.st'.
 FileStream fileIn: 'Interface.st'.
-
+FileStream fileIn: 'Dialog.st'.
 FileStream fileIn: 'GameEngine.st'.
 
 Object subclass: Game [
@@ -56,6 +56,7 @@ Object subclass: Game [
     'show map -> to see the map of the current floor'
     'inventory -> to see your current inventory'
     'instructions -> available instructions'
+    'quit -> to quit the game'
     ).
 
     printLines: anArray [

@@ -3,6 +3,8 @@
 buildBasement
     | right_wing chill_zone corridor_C restroom corridor_B wrs lab_09 corridor_A left_wing |
 
+" RIGHT WING "
+
     right_wing := Location new.
     right_wing name: 'right wing'.
     right_wing descriptionFromLines: #(
@@ -12,6 +14,8 @@ buildBasement
     right_wing floor: 'Basement'.
     right_wing addNeighbor: 'right elevator'; addNeighbor: 'chill zone'.
 
+" CHILL ZONE"
+
     chill_zone := Location new.
     chill_zone name: 'chill zone'.
     chill_zone descriptionFromLines: #(
@@ -20,6 +24,13 @@ buildBasement
     ).
     chill_zone floor: 'Basement'.
     chill_zone addNeighbor: 'right wing'; addNeighbor: 'corridor C'.
+    chill_zone addPerson: 'cool guy'.
+
+    self onTalkTo: 'cool guy' put: [:gs |
+        Dialog printDialog: 'You: Hey, how are you doing?'.
+    ].
+
+" CORRIDOR C"
 
     corridor_C := Location new.
     corridor_C name: 'corridor C'.
