@@ -27,16 +27,25 @@ Object subclass: GameEngine [
 
 
     go: tokens withState: gs [
-        | target |
-        (tokens size < 2) ifTrue: [ ^Transcript show: 'Go where?'; cr ].
+        | target nextLoc |
+        (tokens size < 2) ifTrue: [ ^Interface message: 'Go where?' ].
         target := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
 
-
         (gs currentLocation directions includes: target) ifTrue: [
-            gs currentLocation: (gs allLocations at: target).
-            self look: gs.
+            nextLoc := gs allLocations at: target ifAbsent: [ nil ].
+
+            nextLoc ifNotNil: [
+
+                (nextLoc canEnterWith: gs) ifTrue: [
+                    gs currentLocation: nextLoc.
+                    self look: gs.
+                ] ifFalse: [
+
+                    Interface message: nextLoc lockedMessage.
+                ].
+        ].
         ] ifFalse: [
-            Transcript show: 'You can''t go there.'; cr.
+            Interface message: 'You can''t go there.'.
         ].
     ]
 
@@ -115,8 +124,8 @@ Object subclass: GameEngine [
 
     (gs currentLocation people includes: personName) ifTrue: [
         talkBlock := gs talkBlockFor: personName.
-        talkBlock notNil 
-            ifTrue: [ talkBlock value: gs ] 
+        talkBlock notNil
+            ifTrue: [ talkBlock value: gs ]
             ifFalse: [ Interface message: personName, ' has nothing to say.' ].
     ] ifFalse: [
         Interface message: (personName, ' is not here.').
@@ -126,12 +135,12 @@ Object subclass: GameEngine [
     check: tokens withState: gs [
         | itemName item |
         (tokens size < 2) ifTrue: [ ^Transcript show: 'Check what?'; cr ].
-        
+
         itemName := (tokens copyFrom: 2) fold: [:a :b | a, ' ', b].
-        
+
         itemName = 'piece of paper' ifTrue: [
-            item := gs inventory 
-                detect: [:obj | obj name = 'piece of paper'] 
+            item := gs inventory
+                detect: [:obj | obj name = 'piece of paper']
                 ifNone: [ nil ].
 
             item notNil ifTrue: [
@@ -156,7 +165,7 @@ Object subclass: GameEngine [
                 (gs hasEvent: 'rottenMilkInChest') ifTrue: [
                     Transcript show: 'There is a bottle of milk inside.';cr.
                     Transcript show: 'It looks like it had been there since last year. It''s not safe to take it.';cr.
-                    
+
                     (gs hasEvent: 'waffle_task') ifTrue: [
                         Dialog printDialog: '*We need that milk so we can make waffles...*'.
                     ].
@@ -187,7 +196,7 @@ Object subclass: GameEngine [
     ]
     createWaffles: gs [
         | hasFlour hasSugar hasMilk isAtWrs wrsLoc |
-        
+
         hasFlour := gs inventory anySatisfy: [:item | item name = 'bag of flour'].
         hasSugar := gs inventory anySatisfy: [:item | item name = 'sugar'].
         hasMilk  := gs inventory anySatisfy: [:item | item name = 'rotten milk'].
@@ -198,7 +207,7 @@ Object subclass: GameEngine [
             Dialog printDialog: 'wrs girl: Now you can spread the information about our waffles.'.
             Dialog printDialog: 'wrs girl: Also take some for yourself.'.
 
-            gs inventory: (gs inventory reject: [:item | 
+            gs inventory: (gs inventory reject: [:item |
                 #('bag of flour' 'sugar' 'rotten milk') includes: item name]).
 
             gs inventory add: (Item newNamed: 'waffles').

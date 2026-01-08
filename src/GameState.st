@@ -10,9 +10,6 @@ Object subclass: GameState[
         money := 200.
         respect := 0.
         inventory := OrderedCollection new.
-        inventory add: (Item newNamed: 'rotten milk').
-        inventory add: (Item newNamed: 'sugar').
-        inventory add: (Item newNamed: 'bag of flour').
         allLocations := Dictionary new.
         talkMap := Dictionary new.
         events := Set new.
