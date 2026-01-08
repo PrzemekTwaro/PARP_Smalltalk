@@ -1,6 +1,6 @@
 
 Object subclass: GameState[
-    |money respect currentLocation allLocations inventory talkMap events |
+    |money respect currentLocation allLocations inventory talkMap events libraryPrice |
 
     GameState class >> new[
         ^super new initialize
@@ -14,12 +14,14 @@ Object subclass: GameState[
         talkMap := Dictionary new.
         events := Set new.
         events add: 'rottenMilkInChest'.
+        libraryPrice := 150.
     ]
 
     buildWorld [
         self buildFirstFloor.
         self buildBasement.
         self buildElevators.
+        self buildGroundFloor.
 
         currentLocation := allLocations at: 'lecture 133' ifAbsent: [
         Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
@@ -100,6 +102,14 @@ Object subclass: GameState[
     ]
     removeEvent: aString [
         events remove: aString ifAbsent: [ ^self ].
+    ]
+
+    libraryPrice [
+        ^libraryPrice
+    ]
+
+    updateLibraryPrice: newPrice [
+        libraryPrice := newPrice
     ]
 
 ]

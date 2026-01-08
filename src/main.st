@@ -3,6 +3,7 @@ FileStream fileIn: 'Location.st'.
 FileStream fileIn: 'GameState.st'.
 FileStream fileIn: 'FirstFloor.st'.
 FileStream fileIn: 'Basement.st'.
+FileStream fileIn: 'GroundFloor.st'.
 FileStream fileIn: 'Elevators.st'.
 FileStream fileIn: 'Interface.st'.
 FileStream fileIn: 'Dialog.st'.
@@ -84,7 +85,7 @@ Object subclass: Game [
 
         self showInstructions.
 
-        
+
         engine look: state.
 
         [ isGameOver ] whileFalse: [
