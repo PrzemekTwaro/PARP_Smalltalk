@@ -4,6 +4,7 @@ FileStream fileIn: 'GameState.st'.
 FileStream fileIn: 'FirstFloor.st'.
 FileStream fileIn: 'Basement.st'.
 FileStream fileIn: 'GroundFloor.st'.
+FileStream fileIn: 'Floor28.st'.
 FileStream fileIn: 'Elevators.st'.
 FileStream fileIn: 'Interface.st'.
 FileStream fileIn: 'Dialog.st'.

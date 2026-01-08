@@ -22,6 +22,7 @@ Object subclass: GameState[
         self buildBasement.
         self buildElevators.
         self buildGroundFloor.
+        self buildFloor28.
 
         currentLocation := allLocations at: 'lecture 133' ifAbsent: [
         Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
