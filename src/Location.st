@@ -1,6 +1,6 @@
 
 Object subclass: Location [
-    | name description floor objects directions lockedMessage people |
+    | name description floor objects directions lockedMessage people canEnter |
 
     Location class >> new [
         ^super new initialize
@@ -14,6 +14,7 @@ Object subclass: Location [
         directions := OrderedCollection new.
         lockedMessage := ''.
         people := OrderedCollection new.
+        canEnter := [:gs | true].
     ]
 
 
@@ -78,6 +79,10 @@ Object subclass: Location [
         ^sStream contents
     ]
 
+    canEnter: aValue [
+        canEnter := aValue.
+    ]
+
     descriptionFromLines: aCollection [
         | sStream |
         sStream := WriteStream on: (String new: 500).
@@ -85,6 +90,10 @@ Object subclass: Location [
             sStream nextPutAll: line; nl
         ].
         description := sStream contents.
+    ]
+
+    canEnterWith: aGameState [
+        ^canEnter value: aGameState
     ]
 
     getMapForCurrentFloor [
