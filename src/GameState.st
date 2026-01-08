@@ -24,7 +24,7 @@ Object subclass: GameState[
         self buildBasement.
         self buildElevators.
 
-        currentLocation := allLocations at: 'corridor B' ifAbsent: [
+        currentLocation := allLocations at: 'lecture 133' ifAbsent: [
         Transcript show: 'ERROR: lecture 133 not found in allLocations dictionary.'; cr.
         nil.
         ].

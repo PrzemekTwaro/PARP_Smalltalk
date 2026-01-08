@@ -217,20 +217,122 @@ buildFirstFloor
 
 "Corridor D"
     corridorD := Location new.
+    corridorD name: 'corridor D'; floor: 'FirstFloor'.
+    corridorD descriptionFromLines: #(
+        'You are at corridor D.'
+        'You can go to lecture 161.'
+        'There is a student sitting on the bench.'
+        'Hint: '
+        'type: talk bench student'
+    ).
+    corridorD addNeighbor: 'left corridor'; addNeighbor: 'lecture 161'; addNeighbor: 'corridor E'.
+    corridorD addPerson: 'bench student'.
+
+    self onTalkTo: 'bench student' put: [:gs |
+        Dialog printDialog: 'Student: WATEER WATER.'.
+        Dialog printDialog: 'You: What happened?'.
+        Dialog printDialog: 'Student: I had the BEST party in my life but right now I have a hangover.'.
+        Dialog printDialog: 'Student: pls give me some water.'.
+        (gs inventory anySatisfy: [:it | it name = 'water bottle']) ifTrue: [
+            Dialog printDialog: 'You: here you go bro.'.
+            Dialog printDialog: 'Student: THANK YOU. Here take this.'.
+            Dialog printDialog: 'You got a bag of flour.'.
+            gs inventory: (gs inventory reject: [:it | it name = 'water bottle']).
+            gs inventory add: (Item newNamed: 'bag of flour').
+            gs addRespect: 10.
+            gs updateTalk: 'bench student' with: [:g |
+                Dialog printDialog: 'Student: give me some peace bro.'.
+                Dialog printDialog: 'Student: I am dreaming about STUDIA 4 site.'.
+            ].
+        ] ifFalse: [
+            Dialog printDialog: 'You: sorry I dont have any.'.
+            Dialog printDialog: 'Student: Sahara damn... I will die here.'.
+        ].
+    ].
 
 "Lecture 161"
+
     lecture161 := Location new.
+    lecture161 name: 'lecture 161'; floor: 'FirstFloor'.
+    lecture161 descriptionFromLines: #(
+        'You are in lecture 161.'
+        '*differential equations and integrals..uh what a nightmare*'
+        'There is a girl near the door.'
+        'You can go to the corridor D.'
+        'Hint: '
+        'type: talk girl 161'
+    ).
+    lecture161 addNeighbor: 'corridor D'.
+    lecture161 addPerson: 'girl 161'.
+
+    self onTalkTo: 'girl 161' put: [:gs |
+        Dialog printDialog: 'Girl: psss do you have a phone charger?'.
+        Dialog printDialog: 'You: maybe...'.
+        Dialog printDialog: 'Girl: I really need it, my battery is dying.'.
+        Dialog printDialog: 'Girl: My firm is making the best hooch in the city but i cant call my clients without my phone.'.
+        Dialog printDialog: 'Girl: dont fuck with me.'.
+        Dialog printDialog: 'You: chill I will check my bag.'.
+        (gs inventory anySatisfy: [:it | it name = 'phone charger']) ifTrue: [
+            Dialog printDialog: 'You: here you go.'.
+            Dialog printDialog: 'Girl: nice lets make some money.'.
+            gs inventory: (gs inventory reject: [:it | it name = 'phone charger']).
+            gs addRespect: 10.
+            gs updateTalk: 'girl 161' with: [:g | Dialog printDialog: 'Girl: it was a pleasure doing business with you.'].
+        ] ifFalse: [
+            Dialog printDialog: 'You: sorry no can do.'.
+            Dialog printDialog: 'Girl: you will regret it ..'.
+            gs addRespect: -5.
+        ].
+    ].
 
 "Left Corridor"
     leftCorridor := Location new.
-
+    leftCorridor name: 'left corridor'; floor: 'FirstFloor'.
+    leftCorridor descriptionFromLines: #(
+        'You are near left elevator.'
+        'There are many students here but'
+        'Telekomuna group just teleported here.'
+        '*oh man I need to be sneaky beaky or I will never get through them*'
+        'You can go to the corridor D'
+    ).
+    leftCorridor addNeighbor: 'corridor D'; addNeighbor: 'left elevator'; addNeighbor: 'womens toilet'.
+    leftCorridor addObject: (Item newNamed: 'pen').
 
 "Womans toilet"
-    womansToilet := Location new.
+    womensToilet := Location new.
+    womensToilet name: 'womens toilet'; floor: 'FirstFloor'.
+    womensToilet descriptionFromLines: #(
+        'You are in the women''s toilet.'
+        'Someone is in the cabin, you can say something.'
+        'but do it in a girl''s voice.'
+        'You can leave the toilet.'
+        'Hint: '
+        'type: talk cabin occupant'
+    ).
+    womensToilet addNeighbor: 'left corridor'.
+    womensToilet addPerson: 'cabin occupant'.
 
+    self onTalkTo: 'cabin occupant' put: [:gs |
+        Dialog printDialog: 'You: hii, how long??'.
+        Dialog printDialog: 'Cabin occupant: Ughh, forever...'.
+        Dialog printDialog: 'Cabin occupant: take it and get out of here!'.
+        Dialog printDialog: '..something just hit your leg.'.
+        Transcript show: 'You received a toilet paper'; cr.
+        gs inventory add: (Item newNamed: 'toilet paper').
+        gs updateTalk: 'cabin occupant' with: [:g |
+            Transcript show: 'Some girl entered the toilet and started screaming at you.'; cr.
+            Transcript show: 'You must quickly leave the toilet.'; cr.
+        ].
+    ].
 
     self registerLocation: lecture133.
     self registerLocation: corridorF.
     self registerLocation: rightCorridor.
+    self registerLocation: corridorE.
+    self registerLocation: mensToilet.
+    self registerLocation: corridorD.
+    self registerLocation: lecture161.
+    self registerLocation: leftCorridor.
+    self registerLocation: womensToilet.
 
 ! !
