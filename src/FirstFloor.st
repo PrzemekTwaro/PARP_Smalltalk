@@ -147,7 +147,7 @@ buildFirstFloor
         'Hint:'
         'type: talk student'
     ).
-    corridorE addNeighbor: 'corridor D'; addNeighbor: 'corridor F'; addNeighbor: 'dean office'; addNeighbor: 'mens toilet'.
+    corridorE addNeighbor: 'corridor D'; addNeighbor: 'corridor F'; addNeighbor: 'deans office'; addNeighbor: 'mens toilet'.
     corridorE addPerson: 'student'.
 
     self onTalkTo: 'student' put: [:gs |
@@ -161,6 +161,27 @@ buildFirstFloor
 
 "Dean Office"
     deansOffice := Location new.
+    deansOffice name: 'deans office'; floor: 'FirstFloor'.
+    deansOffice descriptionFromLines: #(
+        'You are in the dean office.'
+        'The dean is sitting at his desk, looking at you'
+        'You can try talk to him'
+    ).
+    deansOffice addNeighbor: 'corridor E'.
+    deansOffice lockedMessage: 'The door is locked. You need to have at least 100 respect points.'.
+    deansOffice canEnter: [:gs | gs respect >= 100].
+    deansOffice addPerson: 'dean'.
+
+    self onTalkTo: 'dean' put: [:gs |
+        Dialog printDialog: 'Dean: Well, well , well who do we have here.'.
+        Dialog printDialog: 'You: Hello sir, I would like to discuss the email on outlook.'.
+        Dialog printDialog: 'Dean: oh shit, fucking OUTLOOK I HATE IT!'.
+        Dialog printDialog: 'Dean: sit and drink with me, you busted your ass for it'.
+        Dialog printDialog: 'He poured you a glass of ''Duch Puszczy''.'.
+        Dialog printDialog: 'You: Heh, who am I to refuse?'.
+        Dialog printDialog: '------------------------------------------'.
+        Dialog printDialog: 'What a beautiful day on EiTI..'.
+    ].
 
 "Mens toilet"
 
@@ -294,6 +315,7 @@ buildFirstFloor
         'Telekomuna group just teleported here.'
         '*oh man I need to be sneaky beaky or I will never get through them*'
         'You can go to the corridor D'
+        'or you can go to the womens toilet or left elevator'
     ).
     leftCorridor addNeighbor: 'corridor D'; addNeighbor: 'left elevator'; addNeighbor: 'womens toilet'.
     leftCorridor addObject: (Item newNamed: 'pen').
@@ -334,5 +356,6 @@ buildFirstFloor
     self registerLocation: lecture161.
     self registerLocation: leftCorridor.
     self registerLocation: womensToilet.
+    self registerLocation: deansOffice.
 
 ! !
