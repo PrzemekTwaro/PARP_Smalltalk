@@ -20,6 +20,7 @@ Object subclass: GameEngine [
         (input = 'show money') ifTrue: [ ^self showMoney: gs ].
         (input = 'show map') ifTrue: [ ^self showMap: gs ].
         (input = 'create waffles') ifTrue: [ ^self createWaffles: gs ].
+        (input = 'kick rat') ifTrue: [ ^self kickRat: gs ].
 
         Transcript show: 'Unknown command.'; cr.
     ]
@@ -222,6 +223,18 @@ Object subclass: GameEngine [
 
         ] ifFalse: [
             Transcript show: 'You can''t do that here or you don''t have all ingredients!'; cr; cr.
+        ].
+        ^self
+    ]
+
+    kickRat: gs [
+        ((gs currentLocation name = 'restroom') and: [gs currentLocation people includes: 'rat']) ifTrue: [
+            Dialog printDialog: 'You kick the rat! It squeaks loudly and runs away through a hole in the wall.'.
+            gs addEvent: 'ratKicked'.
+            gs currentLocation removePerson: 'rat'.
+            gs currentLocation description: 'You enter the restroom. It''s empty and quiet.'.
+        ] ifFalse: [
+            Transcript show: 'There is no rat here to kick!'; cr.
         ].
         ^self
     ]

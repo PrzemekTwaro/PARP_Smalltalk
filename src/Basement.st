@@ -119,6 +119,22 @@ buildBasement
     restroom addPerson: 'rat'.
     restroom addObject: (Item newNamed: 'piece of paper').
 
+    self onTalkTo: 'rat' put: [:gs |
+    (gs hasEvent: 'talked_to_mouse') 
+        ifTrue: [
+            Dialog printDialog: 'You: Hey, I have some money and I was wondering if you...'.
+            Dialog printDialog: 'Rat: SQUEAK!!!!'.
+            Dialog printDialog: 'The Rat runs out of the restroom. You hear a scream of the bald guy!'.
+
+            gs addEvent: 'talked_to_rat'.
+            (gs allLocations at: 'restroom') description: 'You enter the restroom. It''s empty and quiet.'.
+            (gs allLocations at: 'restroom') removePerson: 'rat'.
+        ]
+        ifFalse: [
+            Transcript show: 'Why would you try talking to a rat???'; cr.
+        ]
+    ].
+
 
 " CORRIDOR B "
 
