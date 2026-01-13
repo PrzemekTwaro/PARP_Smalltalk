@@ -1,4 +1,4 @@
-# Smalltalk_game
+# Smalltalk game
 
 
 ## Authors
@@ -39,20 +39,20 @@ You are an EiTI student who just woke up after the lecture. You got an email fro
 
 ## Map
 ```
-- first_floor
-                        [left_elevator]     [lecture_161]    [mens_toilet]   [lecture_133]   [right_elevator]
-       [womens_toilet]--[left_corridor]-----[corridor_D]-----[corridor_E]----[corridor_F]-----[right_corridor]
-                                                             [deans_office]
+- first floor
+                        [left elevator]     [lecture 161]    [mens toilet]   [lecture 133]   [right elevator]
+       [womens toilet]--[left corridor]-----[corridor D]-----[corridor E]----[corridor F]-----[right corridor]
+                                                             [deans office]
 
-- ground_floor
-                            [caffe] [amplitron_club]    [nice_mens_toilet] [library]
-   [left_elevator]                                                                           [right_elevator]
-   [cisco_academy]--------------------------------[ugly_corridor]----------------------------[coatroom]
+- ground floor
+                            [caffe] [amplitron club]    [nice mens toilet] [library]
+   [left elevator]                                                                     [right elevator]
+   [cisco academy]--------------------------------[ugly corridor]----------------------------[coatroom]
 
 - basement
-       [left_elevator]                  [wrs]                                         [right_elevator]
-       [left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]---[chill_zone]---[right_wing]
-                                        [lab_09]        [restroom]
+       [left elevator]                  [wrs]                                     [right elevator]
+       [left wing]-----[corridor A]-----[corridor B]----[corridor C]---[chill zone]---[right wing]
+                                        [lab 09]        [restroom]
 ```
 
 ## How to start
