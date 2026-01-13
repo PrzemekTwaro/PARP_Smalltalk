@@ -110,8 +110,8 @@ Object subclass: Location [
             ].
         (floor = 'Basement') ifTrue: [
             ^ '
-            [left_elevator]                  [wrs]                                         [right_elevator]
-            [left wing]-----[corridor A]-----[corridor B]----[corridor C]---[chill zone]---[right wing]"
+            [left elevator]                  [wrs]                                     [right elevator]
+            [left wing]-----[corridor A]-----[corridor B]----[corridor C]---[chill zone]---[right wing]
                                              [lab 09]        [restroom]'
         ].
             ^ 'No map available for this floor.'
