@@ -64,7 +64,6 @@ Object subclass: Location [
         sStream := WriteStream on: (String new: 500).
         sStream nextPutAll: '--- '; nextPutAll: name; nextPutAll: ' ---'; cr.
 
-        "Output each line of description separately"
         description linesDo: [:line |
             sStream nextPutAll: line; cr
         ].
@@ -111,7 +110,7 @@ Object subclass: Location [
         (floor = 'Basement') ifTrue: [
             ^ '
             [left_elevator]                  [wrs]                                         [right_elevator]
-            [left wing]-----[corridor A]-----[corridor B]----[corridor C]---[chill zone]---[right wing]"
+            [left wing]-----[corridor A]-----[corridor B]----[corridor C]---[chill zone]---[right wing]'
                                              [lab 09]        [restroom]'
         ].
             ^ 'No map available for this floor.'

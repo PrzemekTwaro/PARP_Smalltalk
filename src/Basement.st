@@ -304,7 +304,7 @@ buildBasement
         | pass |
         Dialog printDialog: 'Tobias: Did you find it? Try!'.
         Transcript show: 'Type password: '; cr.
-        pass := stdin nextLine. "Pobieranie hasła z konsoli"
+        pass := stdin nextLine. 
 
         (pass = '1234ABC') ifTrue: [
             Dialog printDialog: 'Tobias: UNBELIEVABLE! You found it!'.

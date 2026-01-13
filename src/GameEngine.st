@@ -102,7 +102,7 @@ Object subclass: GameEngine [
         textMap := gs currentLocation getMapForCurrentFloor.
         Transcript cr; show: textMap; cr;cr.
     ]
-    " chyba nieużywane "
+
     showInstructions [
         Transcript
             show:'Instructions: '; cr;
@@ -115,7 +115,8 @@ Object subclass: GameEngine [
             show: 'show map -> to see the map of the current floor';cr;
             show: 'inventory -> to see your current inventory' ;cr;
             show: 'check object . -> investigate the object' ;cr;
-            show: 'instructions -> available instructions' ;cr.
+            show: 'instructions -> available instructions' ;cr;
+            show: 'quit -> to quit the game'.
     ]
 
     talk: tokens withState: gs [

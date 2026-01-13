@@ -3,14 +3,14 @@ Object subclass: Dialog [
 
     Dialog class >> printDialog: aString [
         Transcript show: aString; cr.
-        stdin next. "Czeka na naciśnięcie Enter"
+        stdin next. 
     ]
 
     Dialog class >> getChoice [
         | line choice |
         [
             line := stdin nextLine.
-            line isNil ifTrue: [ ^0 ]. "Obsługa końca pliku"
+            line isNil ifTrue: [ ^0 ]. 
             
             choice := line asInteger.
             choice notNil
