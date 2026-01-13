@@ -116,7 +116,7 @@ Object subclass: GameEngine [
             show: 'inventory -> to see your current inventory' ;cr;
             show: 'check object . -> investigate the object' ;cr;
             show: 'instructions -> available instructions' ;cr;
-            show: 'quit -> to quit the game'.
+            show: 'quit -> to quit the game' ;cr.
     ]
 
     talk: tokens withState: gs [
