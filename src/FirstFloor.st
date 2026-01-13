@@ -69,6 +69,7 @@ buildFirstFloor
     self onTalkTo: 'girls group' put: [:gs |
         Dialog printDialog: 'You: Heyy girls'.
         Dialog printDialog: 'Girls: What do you want? What year you are??'.
+        Transcript show: 'type:'.
         stdin nextLine.
         Dialog printDialog: 'Girls: pfff get out of here.'.
     ].
